@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Check and analyse Indian CIN and LLPIN number formats.">
+  <meta name="theme-color" content="#010736">
+
+  <title>CIN Checker | Company Identification Tool</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="site-header">
+
+    <nav class="topbar">
+
+      <a href="#" class="brand">
+        <span class="brand-icon">C</span>
+        <span>CIN Checker</span>
+      </a>
+
+      <div class="nav-actions">
+
+        <button id="theme" class="button button-ghost" type="button">
+          ☾ Dark mode
+        </button>
+
+        <button id="account" class="profile-nav" type="button">
+          <span id="account-avatar" class="nav-avatar">👤</span>
+          <span id="account-label">Sign in</span>
+          <span class="profile-chevron">⌄</span>
+        </button>
+
+      </div>
+
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="eyebrow">COMPANY IDENTIFICATION TOOL</div>
+
+      <h1>
+        Check CINs
+        <br>
+        <span>and LLPINs.</span>
+      </h1>
+
+      <p class="hero-description">
+        Validate the format of Indian Corporate Identification
+        Numbers and Limited Liability Partnership Identification
+        Numbers with a simple, easy-to-use tool.
+      </p>
+
+      <p class="hero-subtitle">
+        Enter one number per line and get instant format analysis.
+      </p>
+
+      <div class="choice" id="choice">
+
+        <button id="guest" class="button button-primary" type="button">
+          Check for free →
+        </button>
+
+        <button id="join" class="button button-outline" type="button">
+          Create an account
+        </button>
+
+      </div>
+
+    </section>
+
+  </header>
+
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- ACCOUNT OVERVIEW -->
+    <section id="account-panel" class="account-card" hidden>
+
+      <div class="section-heading">
+
+        <div>
+          <div class="eyebrow">ACCOUNT OVERVIEW</div>
+          <h2>Your profile</h2>
+        </div>
+
+        <button id="edit-profile" class="button button-secondary" type="button">
+          ✎ Edit profile
+        </button>
+
+      </div>
+
+      <div class="profile-overview">
+
+        <div id="overview-avatar" class="profile-avatar">
+          👤
+        </div>
+
+        <div class="profile-identity">
+
+          <h2 id="overview-name">Your Name</h2>
+
+          <p id="overview-email">your@email.com</p>
+
+          <span id="profile-status" class="profile-status">
+            Free membership
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="profile-details">
+
+        <div class="profile-detail">
+          <span>Account created</span>
+          <strong id="created-date">—</strong>
+        </div>
+
+        <div class="profile-detail">
+          <span>Membership</span>
+          <strong id="membership-status">Free</strong>
+        </div>
+
+        <div class="profile-detail">
+          <span>Trial remaining</span>
+          <strong id="trial-remaining">—</strong>
+        </div>
+
+      </div>
+
+      <div class="profile-footer">
+        <span class="profile-note">
+          Your account information is stored in this browser.
+        </span>
+
+        <button id="logout" class="button button-ghost" type="button">
+          Sign out
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- CHECKER -->
+    <section class="checker-card">
+
+      <div class="section-heading">
+
+        <div>
+          <div class="eyebrow">VALIDATION TOOL</div>
+          <h2>Enter your numbers</h2>
+          <p>Check multiple numbers in one go.</p>
+        </div>
+
+        <span class="format-badge">CIN / LLPIN</span>
+
+      </div>
+
+      <label for="input">Your numbers</label>
+
+      <textarea
+        id="input"
+        spellcheck="false"
+        placeholder="L17110MH1973PLC019786&#10;AAA-1234"
+      ></textarea>
+
+      <div class="input-hint">
+        Separate multiple numbers using a new line, comma or semicolon.
+      </div>
+
+      <div class="button-row">
+
+        <button id="check" class="button button-primary" type="button">
+          Check numbers →
+        </button>
+
+        <button id="example" class="button button-secondary" type="button">
+          Try example
+        </button>
+
+        <button id="clear" class="button button-secondary" type="button">
+          Clear
+        </button>
+
+        <button id="csv" class="button button-secondary" type="button" hidden>
+          ↓ Download CSV
+        </button>
+
+      </div>
+
+      <div class="quota-wrapper">
+        <span class="quota-label">USAGE</span>
+        <p id="quota" class="quota"></p>
+      </div>
+
+    </section>
+
+
+    <!-- SUMMARY -->
+    <div id="summary" class="summary" role="status" aria-live="polite"></div>
+
+
+    <!-- RESULTS -->
+    <section id="results" aria-live="polite"></section>
+
+
+    <!-- HISTORY -->
+    <section id="history" class="history-card" hidden></section>
+
+
+    <!-- EMPTY STATE -->
+    <section id="empty-state" class="empty-state">
+
+      <div class="empty-icon">⌕</div>
+
+      <h3>Ready when you are</h3>
+
+      <p>
+        Your validation results will appear here.
+      </p>
+
+    </section>
+
+
+    <!-- ACCOUNT SIGN-UP -->
+    <section id="account-panel-signup" class="account-card">
+
+      <div class="eyebrow">GET STARTED</div>
+
+      <h2>Create your free account</h2>
+
+      <p>
+        Save your checking history and access your profile
+        from this browser.
+      </p>
+
+      <div class="account-form">
+
+        <input
+          id="profile-name"
+          type="text"
+          placeholder="Your full name"
+          maxlength="80"
+        >
+
+        <input
+          id="profile-email"
+          type="email"
+          placeholder="Your email address"
+        >
+
+        <button id="profile-submit" class="button button-primary" type="button">
+          Create free account →
+        </button>
+
+      </div>
+
+      <p id="profile-message" role="alert"></p>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-brand">
+      <strong>CIN Checker</strong>
+      <p>Simple. Fast. Structured.</p>
+    </div>
+
+    <div class="footer-links">
+
+      <details>
+        <summary>About</summary>
+        <p>
+          CIN Checker helps analyse the format of Indian
+          CIN and LLPIN numbers.
+        </p>
+      </details>
+
+      <details>
+        <summary>How it works</summary>
+        <p>
+          Enter a number, run the format check and review
+          the results.
+        </p>
+      </details>
+
+      <details>
+        <summary>Disclaimer</summary>
+        <p>
+          This is an independent format-checking tool,
+          not an official MCA service.
+        </p>
+      </details>
+
+    </div>
+
+    <p class="footer-note">
+      CIN Checker does not verify live company registration
+      or legal status against government records.
+    </p>
+
+    <p class="copyright">
+      © 2027 CIN Checker. All rights reserved.
+    </p>
+
+  </footer>
+
+
+  <!-- DIALOG -->
+  <dialog id="dlg">
+
+    <div class="dialog-header">
+
+      <h3 id="dt">Account</h3>
+
+      <button id="close" class="dialog-close" type="button" aria-label="Close">
+        ×
+      </button>
+
+    </div>
+
+    <div id="db"></div>
+
+    <p id="err" role="alert"></p>
+
+  </dialog>
+
+</body>
+</html>
